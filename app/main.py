@@ -4,7 +4,3 @@ app = FastAPI()
 
 app.include_router(users.router)
 
-
-@app.get("/")
-def root():
-    return {"message": "Welcome to implementing Authentication Project"}
