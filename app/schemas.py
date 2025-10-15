@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field, EmailStr
 from app.models import UserRole
+from typing import Optional
 
 
 class UserCreate(BaseModel):
@@ -19,3 +20,17 @@ class UserResponse(BaseModel):
     username: str
     email: str
     role: UserRole
+
+
+class Token(BaseModel):
+    access_token: str
+    refresh_token: str
+    token_type: str = "bearer"
+
+
+class TokenData(BaseModel):
+    username: Optional[str] = None
+
+
+class RefreshTokenRequest(BaseModel):
+    refresh_token: str

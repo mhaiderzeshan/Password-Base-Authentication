@@ -7,7 +7,7 @@ A robust authentication system built with FastAPI, featuring user registration, 
 - 🔐 **User Registration** - Secure user registration with email validation
 - 🔑 **User Login** - Password-based authentication with bcrypt hashing
 - 👥 **Role-Based Access** - Support for user and admin roles
-- 🛡️ **Password Security** - Bcrypt password hashing for secure storage
+- 🛡️ **Password Security** - Argon2 password hashing for state-of-the-art secure storage
 - 📧 **Email Validation** - Built-in email format validation
 - 🗄️ **Database Integration** - SQLAlchemy ORM with MySQL support
 - ⚡ **Fast API** - High-performance API with automatic documentation
@@ -16,7 +16,7 @@ A robust authentication system built with FastAPI, featuring user registration, 
 
 - **Framework**: FastAPI
 - **Database ORM**: SQLAlchemy
-- **Password Hashing**: Passlib with Bcrypt
+- **Password Hashing**: Passlib with Argon2 (recommended) and Bcrypt
 - **Validation**: Pydantic
 - **Database**: MySQL (via PyMySQL)
 - **Environment Management**: python-dotenv
@@ -51,42 +51,48 @@ Authentication/
 ### Steps
 
 1. **Clone the repository**
+
    ```bash
    git clone <repository-url>
    cd Authentication
    ```
 
 2. **Create a virtual environment** (recommended)
+
    ```bash
    python -m venv venv
-   
+
    # On Windows
    venv\Scripts\activate
-   
+
    # On macOS/Linux
    source venv/bin/activate
    ```
 
 3. **Install dependencies**
+
    ```bash
    pip install -r requirement.txt
    ```
 
 4. **Set up environment variables**
-   
+
    Create a `.env` file in the root directory:
+
    ```env
    database_url=mysql+pymysql://username:password@localhost:3306/database_name
    ```
-   
+
    Replace:
+
    - `username` with your MySQL username
    - `password` with your MySQL password
    - `database_name` with your database name
 
 5. **Create the database**
-   
+
    Make sure your MySQL database exists:
+
    ```sql
    CREATE DATABASE database_name;
    ```
@@ -119,6 +125,7 @@ POST /User/register
 Register a new user.
 
 **Request Body:**
+
 ```json
 {
   "username": "john_doe",
@@ -129,6 +136,7 @@ Register a new user.
 ```
 
 **Response (201 Created):**
+
 ```json
 {
   "id": 1,
@@ -139,6 +147,7 @@ Register a new user.
 ```
 
 **Possible Errors:**
+
 - `206`: Email already exists
 
 ### User Login
@@ -150,6 +159,7 @@ POST /User/login
 Authenticate a user.
 
 **Request Body:**
+
 ```json
 {
   "email": "john@example.com",
@@ -158,6 +168,7 @@ Authenticate a user.
 ```
 
 **Response (200 OK):**
+
 ```json
 {
   "message": "Login successful"
@@ -165,6 +176,7 @@ Authenticate a user.
 ```
 
 **Possible Errors:**
+
 - `404`: User not found
 - `401`: Invalid credentials
 
@@ -172,13 +184,13 @@ Authenticate a user.
 
 ### Users Table
 
-| Column        | Type         | Constraints                    |
-|---------------|--------------|--------------------------------|
-| id            | Integer      | Primary Key, Auto-increment    |
-| username      | String(50)   | Not Null                       |
-| email         | String(120)  | Unique, Not Null               |
-| password_hash | String(255)  | Not Null                       |
-| role          | Enum         | 'user' or 'admin', Default: 'user' |
+| Column        | Type        | Constraints                        |
+| ------------- | ----------- | ---------------------------------- |
+| id            | Integer     | Primary Key, Auto-increment        |
+| username      | String(50)  | Not Null                           |
+| email         | String(120) | Unique, Not Null                   |
+| password_hash | String(255) | Not Null                           |
+| role          | Enum        | 'user' or 'admin', Default: 'user' |
 
 ## User Roles
 
@@ -191,7 +203,7 @@ Roles can be specified during registration (defaults to 'user').
 
 ## Security Features
 
-- **Password Hashing**: All passwords are hashed using bcrypt before storage
+- **Password Hashing**: All passwords are hashed using Argon2 (or bcrypt for legacy) before storage
 - **Password Verification**: Secure password comparison without exposing plain text
 - **Email Validation**: Pydantic EmailStr ensures valid email format
 - **Password Requirements**: Minimum 6 characters enforced
